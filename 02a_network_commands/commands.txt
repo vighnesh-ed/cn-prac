@@ -1,0 +1,20 @@
+PRACTICAL 2A - small LAN + networking commands (run in Command Prompt; use your own IPs)
+
+Set up:  PCs + switch/hub (+ access point). Same subnet, unique IPs, e.g.
+  PC1 192.168.10.11   PC2 192.168.10.12   mask 255.255.255.0
+  Set IP: Settings > Network > Ethernet/Wi-Fi > IP assignment > Manual   (or: ncpa.cpl > Properties > IPv4)
+  Cable: straight-through UTP (T568B both ends) PC <-> switch. Access point: SSID + WPA2 password.
+
+Commands (screenshot each output):
+  ping 192.168.10.12            test reachability (ICMP echo)         look: time=, TTL, Lost = 0%
+  pathping -n -q 3 -h 8 8.8.8.8  tracert + loss stats per hop (slow)
+  ipconfig /all                  your IP, mask, gateway, DNS, MAC
+  arp -a                         IP -> MAC table
+  netstat -an                    connections and listening ports
+  nbtstat -n                     NetBIOS names (Windows only);  nbtstat -a <pc-name> for a remote PC
+  nslookup example.com           DNS lookup
+  route print                    routing table (0.0.0.0 = default route)
+  tracert -d 8.8.8.8             path to a host (TTL trick)
+  nmap 192.168.10.0/24           scan hosts/ports (install nmap first: nmap.org)
+
+Linux equivalents: ifconfig / ip a, traceroute, route -n / ip route, ss -tulpn, dig.

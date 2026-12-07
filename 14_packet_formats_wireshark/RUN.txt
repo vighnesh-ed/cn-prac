@@ -1,0 +1,39 @@
+EXPERIMENT 14 - packet formats wireshark   (C++, Java and Python versions)
+
+BUILD ONCE (run these from THIS experiment folder):
+  C++     Linux/Mac:
+            g++ -std=c++17 -pthread cpp/tcp_client.cpp -o cpp/tcp_client
+            g++ -std=c++17 -pthread cpp/tcp_server.cpp -o cpp/tcp_server
+            g++ -std=c++17 -pthread cpp/udp_rx.cpp -o cpp/udp_rx
+            g++ -std=c++17 -pthread cpp/udp_tx.cpp -o cpp/udp_tx
+          Windows (MinGW-w64 / MSYS2 g++, same command + the Winsock library):
+            g++ -std=c++17 -pthread cpp\<name>.cpp -o cpp\<name>.exe -lws2_32       (or just run build_all.bat in the top folder)
+  Java    javac java/*.java                (Windows: javac java\*.java)
+  Python  nothing to build         (Windows: use  python  or  py  instead of  python3)
+
+RUN (all three languages do the same job and speak the same protocol - ANY sender/client works with ANY receiver/server):
+  TCP demo - server first, then client (port 5006).  Capture: tcp.port == 5006
+      C++     ./cpp/tcp_server      then  ./cpp/tcp_client
+      Java    java -cp java TcpServer      then  java -cp java TcpClient
+      Python  python3 python/tcp_server.py      then  python3 python/tcp_client.py
+  UDP demo - receiver first, then sender (port 5005).  Capture: udp.port == 5005
+      C++     ./cpp/udp_rx      then  ./cpp/udp_tx
+      Java    java -cp java UdpRx      then  java -cp java UdpTx
+      Python  python3 python/udp_rx.py      then  python3 python/udp_tx.py
+
+NOTE: run every command from this experiment folder, so paths like files/... and the output folders (received/) resolve here.
+      Windows: C++ programs are cpp\<name>.exe,  Java: java -cp java <Class>,  Python: python python\<file>.py
+      Receiver / server first, then sender / client.  Two PCs: replace 127.0.0.1 by the other PC's IP (ipconfig) and allow the program in the firewall.
+
+----------------------------------------------------------------------------------------------------
+ORIGINAL NOTES (concepts, Wireshark filters, expected results). The commands written there use the Java names - the block above is the 3-language version.
+----------------------------------------------------------------------------------------------------
+EXPERIMENT 14 - Analyse Ethernet, IP, TCP and UDP packet formats with Wireshark/Fiddler, peer-to-peer, wired and wireless
+  Read wireshark_and_packet_sender.txt (filters + what to screenshot). Traffic generators included: tcp_server.py/tcp_client.py (port 5006), udp_rx.py/udp_tx.py (port 5005).
+  Wired: PC <-> PC with a LAN cable / same switch, capture on "Ethernet".   Wireless: both PCs on the same Wi-Fi, capture on "Wi-Fi".
+  IMPORTANT: capture on the real adapter (not loopback) if you want the Ethernet II header; Npcap Loopback shows a 4-byte "Null/Loopback" header instead.
+  Python:  python3 udp_rx.py   (PC2)  then  python3 udp_tx.py   (PC1; edit the IP inside)       Same for tcp_server.py / tcp_client.py.
+  Per packet write down (all in ../17_packet_analyzer/packet_analyzer.py output format):
+    Ethernet II (14 B): dst MAC, src MAC, EtherType 0x0800 | IPv4 (20 B): version, IHL, total length, ID, flags, TTL, protocol (1/6/17), checksum, src/dst IP
+    TCP (20 B): ports, seq, ack, header length, flags, window, checksum | UDP (8 B): ports, length, checksum
+  File > Save As in Wireshark, then run the analyzer on it: python3 ../17_packet_analyzer/packet_analyzer.py yourcapture.pcapng

@@ -1,0 +1,47 @@
+EXPERIMENT 15 - Implement subnetting and test the IP addressing scheme in Cisco Packet Tracer
+NOTE: these standard IOS commands were not executed in Packet Tracer in my environment - run them once before the exam.
+
+DESIGN (VLSM of 192.168.1.0/24)             - python subnet_calculator.py vlsm 192.168.1.0/24 100 50 2   gives the same table
+  LAN1  100 hosts -> 192.168.1.0/25    mask 255.255.255.128   usable .1  - .126   broadcast .127
+  LAN2   50 hosts -> 192.168.1.128/26  mask 255.255.255.192   usable .129 - .190   broadcast .191
+  Link    2 hosts -> 192.168.1.192/30  mask 255.255.255.252   usable .193 - .194   broadcast .195
+  (Exam variant: if the PS says "divide 192.168.10.0/24 into 4 subnets" use: python subnet_calculator.py split 192.168.10.0/24 4)
+
+TOPOLOGY      PC1,PC2 -- Switch1 -- R1 Fa0/0       R1 Fa0/1 ==crossover== Fa0/1 R2       R2 Fa0/0 -- Switch2 -- PC3,PC4
+  Routers: 1841 (two FastEthernet ports) or 2811.  Cables: PC-Switch and Router-Switch = copper straight-through; Router-Router = copper cross-over.
+
+ADDRESSING TABLE
+  Device      Interface  IP address       Mask              Gateway
+  R1          Fa0/0      192.168.1.1      255.255.255.128
+  R1          Fa0/1      192.168.1.193    255.255.255.252
+  R2          Fa0/1      192.168.1.194    255.255.255.252
+  R2          Fa0/0      192.168.1.129    255.255.255.192
+  PC1         NIC        192.168.1.2      255.255.255.128   192.168.1.1
+  PC2         NIC        192.168.1.3      255.255.255.128   192.168.1.1
+  PC3         NIC        192.168.1.130    255.255.255.192   192.168.1.129
+  PC4         NIC        192.168.1.131    255.255.255.192   192.168.1.129
+
+R1 CLI                                          R2 CLI
+  enable                                          enable
+  configure terminal                              configure terminal
+  hostname R1                                     hostname R2
+  interface fastEthernet0/0                       interface fastEthernet0/0
+   ip address 192.168.1.1 255.255.255.128          ip address 192.168.1.129 255.255.255.192
+   no shutdown                                     no shutdown
+   exit                                            exit
+  interface fastEthernet0/1                       interface fastEthernet0/1
+   ip address 192.168.1.193 255.255.255.252        ip address 192.168.1.194 255.255.255.252
+   no shutdown                                     no shutdown
+   exit                                            exit
+  ip route 192.168.1.128 255.255.255.192 192.168.1.194     ip route 192.168.1.0 255.255.255.128 192.168.1.193
+  end                                             end
+  write memory                                    write memory
+(Static routes tell each router where the other LAN lives; they are the only routing needed here.)
+
+TESTS (screenshots)
+  1. Same subnet:        PC1 > ping 192.168.1.3      -> replies
+  2. Across subnets:     PC1 > ping 192.168.1.130    -> replies (first ping may time out: ARP)      PC4 > ping 192.168.1.2
+  3. Router tables:      R1# show ip route           -> C 192.168.1.0/25, C 192.168.1.192/30, S 192.168.1.128/26 via 192.168.1.194
+                         R1# show ip interface brief -> both interfaces up/up
+  4. Prove the mask matters: change PC3's mask to 255.255.255.128 (wrong) -> PC3 can no longer reach PC1/gateway correctly; restore it.
+  5. Prove broadcast limits: PC1 > ping 192.168.1.127 (LAN1 broadcast) - answered only inside LAN1.

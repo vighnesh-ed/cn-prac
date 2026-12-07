@@ -1,0 +1,53 @@
+EXPERIMENT 4 - crc   (C++, Java and Python versions)
+
+BUILD ONCE (run these from THIS experiment folder):
+  C++     Linux/Mac:
+            g++ -std=c++17 -pthread cpp/crc.cpp -o cpp/crc
+            g++ -std=c++17 -pthread cpp/crc32_ethernet.cpp -o cpp/crc32_ethernet
+            g++ -std=c++17 -pthread cpp/crc_receiver.cpp -o cpp/crc_receiver
+            g++ -std=c++17 -pthread cpp/crc_sender.cpp -o cpp/crc_sender
+          Windows (MinGW-w64 / MSYS2 g++, same command + the Winsock library):
+            g++ -std=c++17 -pthread cpp\<name>.cpp -o cpp\<name>.exe -lws2_32       (or just run build_all.bat in the top folder)
+  Java    javac java/*.java                (Windows: javac java\*.java)
+  Python  nothing to build         (Windows: use  python  or  py  instead of  python3)
+
+RUN (all three languages do the same job and speak the same protocol - ANY sender/client works with ANY receiver/server):
+  Receiver FIRST (port) - detects an error and corrects a single-bit error
+      C++     ./cpp/crc_receiver 7100
+      Java    java -cp java CRCReceiver 7100
+      Python  python3 python/crc_receiver.py 7100
+  Sender (message, IP, port, divisor, bit index to flip, -1 = none).  Default divisor = CRC-16-CCITT 10001000000100001
+      C++     ./cpp/crc_sender Hello 127.0.0.1 7100 10001000000100001 10
+      Java    java -cp java CRCSender Hello 127.0.0.1 7100 10001000000100001 10
+      Python  python3 python/crc_sender.py Hello 127.0.0.1 7100 10001000000100001 10
+  Stand-alone: data bits, divisor, received word  (try 1101011011 / 10011 / 11010110111110)
+      C++     ./cpp/crc
+      Java    java -cp java CRCStandalone
+      Python  python3 python/crc_standalone.py
+  Real CRC-32 of "123456789" -> 0xCBF43926
+      C++     ./cpp/crc32_ethernet
+      Java    java -cp java CRC32Ethernet
+      Python  python3 python/crc32_ethernet.py
+
+NOTE: run every command from this experiment folder, so paths like files/... and the output folders (received/) resolve here.
+      Windows: C++ programs are cpp\<name>.exe,  Java: java -cp java <Class>,  Python: python python\<file>.py
+      Receiver / server first, then sender / client.  Two PCs: replace 127.0.0.1 by the other PC's IP (ipconfig) and allow the program in the firewall.
+
+----------------------------------------------------------------------------------------------------
+ORIGINAL NOTES (concepts, Wireshark filters, expected results). The commands written there use the Java names - the block above is the 3-language version.
+----------------------------------------------------------------------------------------------------
+EXPERIMENT 4 - CRC error detection and correction, peer-to-peer, with Wireshark
+
+A) Stand-alone C++ (viva practice):  g++ crc.cpp -o crc   ./crc   (data bits, divisor, then the received word)
+                                      g++ crc32_ethernet.cpp -o crc32 ./crc32   (prints 0xCBF43926 for "123456789" = the real Ethernet CRC-32)
+B) Peer-to-peer over TCP (Java):
+     javac *.java
+     Receiver (first):  java CRCReceiver 7100
+     Sender:            java CRCSender "Hello" <receiver-IP> 7100                       (no error  -> "no error detected")
+                        java CRCSender "Hello" <receiver-IP> 7100 10001000000100001 20  (flip bit 20 -> ERROR DETECTED + CORRECTED)
+     arguments: message, IP, port, divisor (default CRC-16-CCITT = x^16+x^12+x^5+1 = 10001000000100001), index of bit to flip (-1 = none)
+     Small textbook example: use divisor 1101 -> java CRCSender "A" 127.0.0.1 7100 1101
+Wireshark: display filter  tcp.port == 7100 ; Follow TCP Stream shows "divisor frame" as text. Capture once without and once with error.
+How it works: sender appends r zeros (r = divisor length - 1), divides modulo-2, replaces the zeros by the remainder. The receiver divides the whole
+frame: remainder 0 = accepted. Correction: with a single wrong bit, flipping each bit in turn finds the one that makes the remainder 0.
+(CRC alone only DETECTS in real life; correction by trial is valid for single-bit errors.)   Output: sample_output.txt

@@ -1,0 +1,9 @@
+Input bits: 10110   (choices 1-8; NRZ-L convention 0; Differential Manchester start level L)
+1 Unipolar NRZ            +V 0 +V +V 0
+2 Unipolar RZ             +V 0 0 0 +V 0 +V 0 0 0
+3 Polar NRZ-L (conv. 0)   +V/2 -V/2 +V/2 +V/2 -V/2
+4 Polar NRZ-I             +V/2 +V/2 -V/2 +V/2 +V/2
+5 Polar RZ                +V/2 0 -V/2 0 +V/2 0 +V/2 0 -V/2 0
+6 Bipolar AMI (fixed)     +V 0 -V +V 0
+7 Manchester              -V +V +V -V -V +V -V +V +V -V
+8 Differential Manchester -V +V -V +V +V -V -V +V -V +V

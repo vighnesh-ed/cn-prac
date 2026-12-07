@@ -1,0 +1,3 @@
+EXPERIMENT 2(a) - Small wired/wireless network of 2-4 computers + networking commands
+  commands.txt = setup (hub/switch/access point, cables, unique IPs) and every command with what to look for. run_all.bat (Windows) runs the safe ones and saves output to a text file.
+  Double-click run_all.bat or run it in Command Prompt; screenshot each command's output.

@@ -1,0 +1,30 @@
+! Switch: VLANs + switch port assignment (Packet Tracer 2960)
+hostname SW1
+vlan 10
+ name SALES
+ exit
+vlan 20
+ name HR
+ exit
+interface fastEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+ exit
+interface range fastEthernet0/2 - 3
+ switchport mode access
+ switchport access vlan 20
+ exit
+interface gigabitEthernet0/1
+ switchport mode trunk
+ exit
+! optional port security
+interface fastEthernet0/1
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+ end
+show vlan brief
+show interfaces trunk
+show mac address-table
+copy running-config startup-config

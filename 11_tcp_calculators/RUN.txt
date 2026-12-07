@@ -1,0 +1,36 @@
+EXPERIMENT 11 - tcp calculators   (C++, Java and Python versions)
+
+BUILD ONCE (run these from THIS experiment folder):
+  C++     Linux/Mac:
+            g++ -std=c++17 -pthread cpp/calc_client.cpp -o cpp/calc_client
+            g++ -std=c++17 -pthread cpp/calc_server.cpp -o cpp/calc_server
+          Windows (MinGW-w64 / MSYS2 g++, same command + the Winsock library):
+            g++ -std=c++17 -pthread cpp\<name>.cpp -o cpp\<name>.exe -lws2_32       (or just run build_all.bat in the top folder)
+  Java    javac java/*.java                (Windows: javac java\*.java)
+  Python  nothing to build         (Windows: use  python  or  py  instead of  python3)
+
+RUN (all three languages do the same job and speak the same protocol - ANY sender/client works with ANY receiver/server):
+  SERVER first (port)
+      C++     ./cpp/calc_server 5100
+      Java    java -cp java CalcServer 5100
+      Python  python3 python/calc_server.py 5100
+  CLIENT (server IP, port) - 1 arithmetic, 2 trigonometry, 0 exit
+      C++     ./cpp/calc_client 127.0.0.1 5100
+      Java    java -cp java CalcClient 127.0.0.1 5100
+      Python  python3 python/calc_client.py 127.0.0.1 5100
+
+NOTE: run every command from this experiment folder, so paths like files/... and the output folders (received/) resolve here.
+      Windows: C++ programs are cpp\<name>.exe,  Java: java -cp java <Class>,  Python: python python\<file>.py
+      Receiver / server first, then sender / client.  Two PCs: replace 127.0.0.1 by the other PC's IP (ipconfig) and allow the program in the firewall.
+
+----------------------------------------------------------------------------------------------------
+ORIGINAL NOTES (concepts, Wireshark filters, expected results). The commands written there use the Java names - the block above is the 3-language version.
+----------------------------------------------------------------------------------------------------
+EXPERIMENT 11 - TCP calculator: (a) arithmetic, (b) trigonometry
+  javac *.java
+  Terminal 1: java CalcServer 5100
+  Terminal 2: java CalcClient 127.0.0.1 5100          (two PCs: use the server's IP)
+  Menu 1 = arithmetic (ADD SUB MUL DIV MOD POW) -> part (a);  menu 2 = trigonometry (SIN COS TAN ASIN ACOS ATAN, degrees) -> part (b).
+  Wire format is one text line per request, e.g. "ADD 12 5" / "SIN 30"; reply is one line. Errors (divide by zero, tan 90) come back as "ERROR: ...".
+  Wireshark: tcp.port == 5100, Follow TCP Stream shows requests and replies in order. See sample_output.txt.
+  (The old combined program in ../10_tcp_hello_file has the same calculators as menu options 3 and 4.)

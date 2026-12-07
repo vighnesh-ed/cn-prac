@@ -1,0 +1,12 @@
+Server: java FileServer      Client: java FileClient files/sample.wav | sample.mp3 | sample.mp4
+
+== server log ==
+File server listening on TCP 5200
+Receiving sample.wav (16078 bytes) from /127.0.0.1
+Saved received/received_sample.wav  (16078 bytes)  COMPLETE
+Receiving sample.mp3 (9396 bytes) from /127.0.0.1
+Saved received/received_sample.mp3  (9396 bytes)  COMPLETE
+Receiving sample.mp4 (14334 bytes) from /127.0.0.1
+Saved received/received_sample.mp4  (14334 bytes)  COMPLETE
+
+cmp check: all three received files are byte-identical to the originals.

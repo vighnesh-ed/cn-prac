@@ -1,0 +1,14 @@
+== Hamming: java HammingSender "Hi!" 127.0.0.1 7000 8 6 1   (flip position 6 of 2nd char) ==
+'H' -> 010011001000
+'i' -> 011001001101
+   (error injected at position 6) -> 011001101101
+'!' -> 001010000101
+Sent: 010011001000 011001101101 001010000101
+Hamming receiver waiting on TCP 7000 ...
+010011001000 -> no error      -> 'H'
+011001101101 -> error at position 6 (from right) CORRECTED -> 'i'
+001010000101 -> no error      -> '!'
+Recovered message: Hi!
+
+Self-test: every single-bit error in every 7-bit and 8-bit ASCII codeword was corrected (0 failures).
+7-bit 'A' = 10010000100 (matches hamming_encoder_decoder.cpp)

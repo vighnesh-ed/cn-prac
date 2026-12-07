@@ -1,0 +1,33 @@
+EXPERIMENT 16 - dns lookup   (C++, Java and Python versions)
+
+BUILD ONCE (run these from THIS experiment folder):
+  C++     Linux/Mac:
+            g++ -std=c++17 -pthread cpp/dns_lookup.cpp -o cpp/dns_lookup
+          Windows (MinGW-w64 / MSYS2 g++, same command + the Winsock library):
+            g++ -std=c++17 -pthread cpp\<name>.cpp -o cpp\<name>.exe -lws2_32       (or just run build_all.bat in the top folder)
+  Java    javac java/*.java                (Windows: javac java\*.java)
+  Python  nothing to build         (Windows: use  python  or  py  instead of  python3)
+
+RUN (all three languages do the same job and speak the same protocol - ANY sender/client works with ANY receiver/server):
+  Menu (1 URL -> IP, 2 IP -> URL) or give a name / IP directly
+      C++     ./cpp/dns_lookup    |    ./cpp/dns_lookup google.com
+      Java    java -cp java DNSLookup    |    java -cp java DNSLookup 8.8.8.8
+      Python  python3 python/dns_lookup.py    |    python3 python/dns_lookup.py google.com
+
+NOTE: run every command from this experiment folder, so paths like files/... and the output folders (received/) resolve here.
+      Windows: C++ programs are cpp\<name>.exe,  Java: java -cp java <Class>,  Python: python python\<file>.py
+      Receiver / server first, then sender / client.  Two PCs: replace 127.0.0.1 by the other PC's IP (ipconfig) and allow the program in the firewall.
+
+----------------------------------------------------------------------------------------------------
+ORIGINAL NOTES (concepts, Wireshark filters, expected results). The commands written there use the Java names - the block above is the 3-language version.
+----------------------------------------------------------------------------------------------------
+EXPERIMENT 16 - DNS lookup program: IP -> URL and URL -> IP
+  Java:    javac DNSLookup.java     java DNSLookup               (menu 1 = URL -> IP, 2 = IP -> URL, 0 = exit)
+                                    java DNSLookup google.com    or   java DNSLookup 8.8.8.8     (auto-detects which direction)
+  Python:  python3 dns_lookup.py                                  (same menu)       python3 dns_lookup.py google.com | 8.8.8.8
+  Works with "https://www.example.com/page" too (scheme, port and path are stripped).
+  Java calls: InetAddress.getAllByName(host) = forward lookup (A/AAAA records);  getCanonicalHostName() = reverse lookup (PTR record).
+  Python calls: socket.gethostbyname_ex(host) and socket.gethostbyaddr(ip).
+  Needs internet for real sites. Many IPs have no PTR record (message "No reverse DNS"). 8.8.8.8 -> dns.google, 1.1.1.1 -> one.one.one.one.
+  Tested here with localhost, 127.0.0.1, an invalid name and an invalid IP (sample_output.txt); internet lookups could not be tested from my sandbox.
+  Wireshark (optional): filter dns  -> query and response packets over UDP port 53.

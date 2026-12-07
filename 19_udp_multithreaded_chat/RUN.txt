@@ -1,0 +1,37 @@
+EXPERIMENT 19 - udp multithreaded chat   (C++, Java and Python versions)
+
+BUILD ONCE (run these from THIS experiment folder):
+  C++     Linux/Mac:
+            g++ -std=c++17 -pthread cpp/udp_chat_client.cpp -o cpp/udp_chat_client
+            g++ -std=c++17 -pthread cpp/udp_chat_server.cpp -o cpp/udp_chat_server
+          Windows (MinGW-w64 / MSYS2 g++, same command + the Winsock library):
+            g++ -std=c++17 -pthread cpp\<name>.cpp -o cpp\<name>.exe -lws2_32       (or just run build_all.bat in the top folder)
+  Java    javac java/*.java                (Windows: javac java\*.java)
+  Python  nothing to build         (Windows: use  python  or  py  instead of  python3)
+
+RUN (all three languages do the same job and speak the same protocol - ANY sender/client works with ANY receiver/server):
+  SERVER first (port).  Thread pool of 4 workers
+      C++     ./cpp/udp_chat_server 5400
+      Java    java -cp java UDPChatServer 5400
+      Python  python3 python/udp_chat_server.py 5400
+  CLIENT in several terminals (name, server IP, port): type messages; /quit leaves
+      C++     ./cpp/udp_chat_client alice 127.0.0.1 5400
+      Java    java -cp java UDPChatClient alice 127.0.0.1 5400
+      Python  python3 python/udp_chat_client.py alice 127.0.0.1 5400
+
+NOTE: run every command from this experiment folder, so paths like files/... and the output folders (received/) resolve here.
+      Windows: C++ programs are cpp\<name>.exe,  Java: java -cp java <Class>,  Python: python python\<file>.py
+      Receiver / server first, then sender / client.  Two PCs: replace 127.0.0.1 by the other PC's IP (ipconfig) and allow the program in the firewall.
+
+----------------------------------------------------------------------------------------------------
+ORIGINAL NOTES (concepts, Wireshark filters, expected results). The commands written there use the Java names - the block above is the 3-language version.
+----------------------------------------------------------------------------------------------------
+EXPERIMENT 19 - UDP multithreaded chat (Java)
+  javac *.java
+  Terminal 1: java UDPChatServer 5400
+  Terminal 2: java UDPChatClient Alice 127.0.0.1 5400       Terminal 3: java UDPChatClient Bob 127.0.0.1 5400       (/quit to leave)
+  Datagram protocol:  JOIN|name   MSG|text   QUIT   (server replies with plain text lines).
+  Design: UDP has no connections, so the server remembers each client's (IP, port) in a map. The main thread receive()s; every datagram is handed to a thread pool (4 workers)
+  which updates the map and broadcasts. Client: main thread sends, second thread receives. Differences from TCP chat: no handshake, no guaranteed delivery/order.
+  Wireshark: udp.port == 5400 -> separate datagrams for JOIN, each MSG and each broadcast copy; no SYN/FIN packets.
+  Tested with two scripted clients: sample_output.txt

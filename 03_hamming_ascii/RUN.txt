@@ -1,0 +1,58 @@
+EXPERIMENT 3 - hamming ascii   (C++, Java and Python versions)
+
+BUILD ONCE (run these from THIS experiment folder):
+  C++     Linux/Mac:
+            g++ -std=c++17 -pthread cpp/hamming_decoder_given.cpp -o cpp/hamming_decoder_given
+            g++ -std=c++17 -pthread cpp/hamming_encoder_decoder.cpp -o cpp/hamming_encoder_decoder
+            g++ -std=c++17 -pthread cpp/hamming_receiver.cpp -o cpp/hamming_receiver
+            g++ -std=c++17 -pthread cpp/hamming_sender.cpp -o cpp/hamming_sender
+          Windows (MinGW-w64 / MSYS2 g++, same command + the Winsock library):
+            g++ -std=c++17 -pthread cpp\<name>.cpp -o cpp\<name>.exe -lws2_32       (or just run build_all.bat in the top folder)
+  Java    javac java/*.java                (Windows: javac java\*.java)
+  Python  nothing to build         (Windows: use  python  or  py  instead of  python3)
+
+RUN (all three languages do the same job and speak the same protocol - ANY sender/client works with ANY receiver/server):
+  Receiver FIRST (port, data bits)
+      C++     ./cpp/hamming_receiver 7000 8
+      Java    java -cp java HammingReceiver 7000 8
+      Python  python3 python/hamming_receiver.py 7000 8
+  Sender (message, IP, port, data bits, flip position from the RIGHT, which character).  Flip 0 = no error
+      C++     ./cpp/hamming_sender Hello 127.0.0.1 7000 8 3 1
+      Java    java -cp java HammingSender Hello 127.0.0.1 7000 8 3 1
+      Python  python3 python/hamming_sender.py Hello 127.0.0.1 7000 8 3 1
+  Stand-alone demo: one ASCII character, then the position to flip (0 = none)
+      C++     ./cpp/hamming_encoder_decoder
+      Java    java -cp java HammingStandalone
+      Python  python3 python/hamming_standalone.py
+  Decoder for a received word: number of bits, then the bits separated by spaces
+      C++     ./cpp/hamming_decoder_given
+      Java    java -cp java HammingDecoderGiven
+      Python  python3 python/hamming_decoder_given.py
+
+NOTE: run every command from this experiment folder, so paths like files/... and the output folders (received/) resolve here.
+      Windows: C++ programs are cpp\<name>.exe,  Java: java -cp java <Class>,  Python: python python\<file>.py
+      Receiver / server first, then sender / client.  Two PCs: replace 127.0.0.1 by the other PC's IP (ipconfig) and allow the program in the firewall.
+
+----------------------------------------------------------------------------------------------------
+ORIGINAL NOTES (concepts, Wireshark filters, expected results). The commands written there use the Java names - the block above is the 3-language version.
+----------------------------------------------------------------------------------------------------
+EXPERIMENT 3 - Hamming code for 7/8-bit ASCII, peer-to-peer, with Wireshark
+
+A) Stand-alone C++ (quick, for the viva / when no network):
+     g++ hamming_encoder_decoder.cpp -o ham   ./ham     (type one character, then the position to flip, 0 = none)
+     hamming_decoder_given.cpp = your original receiver-only program (has the syndrome-0 bug).
+
+B) Peer-to-peer over TCP (Java) - this is the one to capture in Wireshark:
+     javac *.java
+     PC2 / terminal 1 (receiver, run first):  java HammingReceiver 7000 8
+     PC1 / terminal 2 (sender):               java HammingSender "Hi!" <receiver-IP> 7000 8 6 1
+                          args: message, IP, port, dataBits (7 or 8), flipPos (1 = rightmost, 0 = no error), flipChar (which character)
+     Without error:                           java HammingSender "Hi!" 127.0.0.1 7000 8 0
+     Single PC: use 127.0.0.1 and capture on the "Npcap Loopback Adapter". Two PCs: use the Wi-Fi/Ethernet adapter, allow Java in the firewall.
+
+Wireshark:  capture filter  tcp port 7000   |   display filter  tcp.port == 7000
+   1. Run the test twice (with error and without error). 2. Right-click a data packet > Follow > TCP Stream: you see the codewords as text,
+   e.g. 011001101101 (the flipped bit). 3. Screenshot: three-way handshake (SYN, SYN-ACK, ACK), the PSH,ACK packet carrying the codewords, FIN.
+Number of check bits: 2^r >= m + r + 1  ->  m = 7: r = 4 (11-bit code)   m = 8: r = 4 (12-bit code). Parity bits at positions 1, 2, 4, 8.
+Syndrome (r bits) = position of the wrong bit; flip it to correct. Position 1 = rightmost bit (same convention as your C++ decoder).
+Tested: every single-bit error in every 7-bit and 8-bit ASCII codeword is corrected (0 failures). Output: sample_output.txt

@@ -1,0 +1,18 @@
+enable
+configure terminal
+no ip domain-lookup
+interface fastEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+ exit
+interface serial2/0
+ ip address 10.0.0.1 255.255.255.252
+ no shutdown
+ exit
+router rip
+ version 2
+ no auto-summary
+ network 192.168.1.0
+ network 10.0.0.0
+ end
+write memory

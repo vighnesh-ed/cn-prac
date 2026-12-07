@@ -1,0 +1,48 @@
+$ python subnet_calculator.py info 192.168.10.77/26
+Address        : 192.168.10.77/26   (class C)
+Binary address : 11000000.10101000.00001010.01001101
+Binary mask    : 11111111.11111111.11111111.11000000
+Subnet mask    : 255.255.255.192      Wildcard: 0.0.0.63
+Network address: 192.168.10.64   (IP AND mask)
+Broadcast      : 192.168.10.127
+Host range     : 192.168.10.65 - 192.168.10.126
+Usable hosts   : 62   (2^6 - 2)
+
+$ python subnet_calculator.py split 192.168.10.0/24 4
+Borrow 2 bit(s) -> /24 becomes /26; 4 subnets of 62 hosts each
+
+#  need      Network            Mask             Usable range                     Broadcast       Hosts
+1            192.168.10.0/26    255.255.255.192  192.168.10.1 - 192.168.10.62     192.168.10.63   62
+2            192.168.10.64/26   255.255.255.192  192.168.10.65 - 192.168.10.126   192.168.10.127  62
+3            192.168.10.128/26  255.255.255.192  192.168.10.129 - 192.168.10.190  192.168.10.191  62
+4            192.168.10.192/26  255.255.255.192  192.168.10.193 - 192.168.10.254  192.168.10.255  62
+
+$ python subnet_calculator.py vlsm 192.168.1.0/24 100 50 25 2
+#  need      Network            Mask             Usable range                     Broadcast       Hosts
+1  100       192.168.1.0/25     255.255.255.128  192.168.1.1 - 192.168.1.126      192.168.1.127   126
+2  50        192.168.1.128/26   255.255.255.192  192.168.1.129 - 192.168.1.190    192.168.1.191   62
+3  25        192.168.1.192/27   255.255.255.224  192.168.1.193 - 192.168.1.222    192.168.1.223   30
+4  2         192.168.1.224/30   255.255.255.252  192.168.1.225 - 192.168.1.226    192.168.1.227   2
+
+Unused space left: 28 addresses
+
+$ python subnet_calculator.py info 172.16.5.130/20
+Address        : 172.16.5.130/20   (class B)
+Binary address : 10101100.00010000.00000101.10000010
+Binary mask    : 11111111.11111111.11110000.00000000
+Subnet mask    : 255.255.240.0      Wildcard: 0.0.15.255
+Network address: 172.16.0.0   (IP AND mask)
+Broadcast      : 172.16.15.255
+Host range     : 172.16.0.1 - 172.16.15.254
+Usable hosts   : 4094   (2^12 - 2)
+
+$ python subnet_calculator.py info 10.1.2.3/8
+Address        : 10.1.2.3/8   (class A)
+Binary address : 00001010.00000001.00000010.00000011
+Binary mask    : 11111111.00000000.00000000.00000000
+Subnet mask    : 255.0.0.0      Wildcard: 0.255.255.255
+Network address: 10.0.0.0   (IP AND mask)
+Broadcast      : 10.255.255.255
+Host range     : 10.0.0.1 - 10.255.255.254
+Usable hosts   : 16777214   (2^24 - 2)
+

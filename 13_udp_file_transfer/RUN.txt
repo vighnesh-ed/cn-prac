@@ -1,0 +1,31 @@
+EXPERIMENT 13 - udp file transfer   (C++, Java and Python versions)
+
+BUILD ONCE (run these from THIS experiment folder):
+  C++     Linux/Mac:
+            g++ -std=c++17 -pthread cpp/udp_file_peer.cpp -o cpp/udp_file_peer
+          Windows (MinGW-w64 / MSYS2 g++, same command + the Winsock library):
+            g++ -std=c++17 -pthread cpp\<name>.cpp -o cpp\<name>.exe -lws2_32       (or just run build_all.bat in the top folder)
+  Java    javac java/*.java                (Windows: javac java\*.java)
+  Python  nothing to build         (Windows: use  python  or  py  instead of  python3)
+
+RUN (all three languages do the same job and speak the same protocol - ANY sender/client works with ANY receiver/server):
+  Menu: 1 send / 2 receive / 3 exit.  Receiver machine: choose 2 FIRST; sender: choose 1, give the receiver IP and a path such as files/sample.mp3.  Output goes to received/
+      C++     ./cpp/udp_file_peer
+      Java    java -cp java UDPFilePeer
+      Python  python3 python/udp_file_peer.py
+
+NOTE: run every command from this experiment folder, so paths like files/... and the output folders (received/) resolve here.
+      Windows: C++ programs are cpp\<name>.exe,  Java: java -cp java <Class>,  Python: python python\<file>.py
+      Receiver / server first, then sender / client.  Two PCs: replace 127.0.0.1 by the other PC's IP (ipconfig) and allow the program in the firewall.
+
+----------------------------------------------------------------------------------------------------
+ORIGINAL NOTES (concepts, Wireshark filters, expected results). The commands written there use the Java names - the block above is the 3-language version.
+----------------------------------------------------------------------------------------------------
+EXPERIMENT 13 - UDP Berkeley sockets file transfer (script, text, audio, video - one file each) between two machines
+  javac UDPFilePeer.java
+  RECEIVER machine first:  java UDPFilePeer -> choice 2 ("Waiting for file...")
+  SENDER machine:          java UDPFilePeer -> choice 1 -> receiver IP -> file path, e.g. files/program.java, files/sample.txt, files/sample.mp3, files/sample.mp4
+  One PC only: receiver IP 127.0.0.1 in two terminals. Received files go to received/received_<name>.
+  Wireshark: udp.port == 5000 (packets = ceil(size/1024) + 1 for the file-name datagram). UDP has no handshake - you will see only datagrams.
+  Fix applied: files whose size is an exact multiple of 1024 bytes no longer hang the receiver. UDP is unreliable: on Wi-Fi a lost datagram corrupts the file,
+  so compare sizes after the transfer. Results of the 4 test files: transfer_test_results.txt

@@ -1,0 +1,22 @@
+Server: java ChatServer 5300   Clients: java ChatClient (Alice, Bob)
+
+== server ==
+Chat server listening on TCP 5300
+Alice joined from /127.0.0.1  (online: 1)
+Bob joined from /127.0.0.1  (online: 2)
+[Alice] hi everyone
+[Bob] hello Alice!
+Bob left  (online: 1)
+Alice left  (online: 0)
+
+== Alice's screen ==
+Enter your name:
+*** Bob joined the chat ***
+Bob: hello Alice!
+*** Bob left the chat ***
+[connection closed]
+
+== Bob's screen ==
+Enter your name:
+Alice: hi everyone
+[connection closed]

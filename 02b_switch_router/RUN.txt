@@ -1,0 +1,3 @@
+EXPERIMENT 2(b) - Switch and router configuration + switch port assignment in Cisco Packet Tracer
+  Files: router_config.txt (basic router setup), switch_vlan_port_assignment.txt (VLANs + port assignment), router_on_a_stick.txt (inter-VLAN routing), README.txt (topology + steps).
+  Port assignment = which switch port belongs to which VLAN: "interface fa0/1" > "switchport mode access" > "switchport access vlan 10".  Verify: show vlan brief, show running-config, ping.

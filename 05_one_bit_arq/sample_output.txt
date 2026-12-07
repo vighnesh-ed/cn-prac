@@ -1,0 +1,42 @@
+=== SENDER (java OneBitSender 127.0.0.1 6000 6) ===
+SEND  frame 0 (seq bit 0)
+ACK   received: ACK|0  -> next frame
+SEND  frame 1 (seq bit 1)
+ACK   received: ACK|1  -> next frame
+SEND  frame 2 (seq bit 0)
+ACK   received: ACK|0  -> next frame
+SEND  frame 3 (seq bit 1)
+ACK   received: ACK|1  -> next frame
+SEND  frame 4 (seq bit 0)
+ACK   received: ACK|0  -> next frame
+SEND  frame 5 (seq bit 1)
+TIMEOUT -> retransmit frame 5
+SEND  frame 5 (seq bit 1)
+TIMEOUT -> retransmit frame 5
+SEND  frame 5 (seq bit 1)
+TIMEOUT -> retransmit frame 5
+SEND  frame 5 (seq bit 1)
+TIMEOUT -> retransmit frame 5
+SEND  frame 5 (seq bit 1)
+ACK   received: ACK|1  -> next frame
+All 6 frames delivered and acknowledged.
+
+=== RECEIVER (java OneBitReceiver 6000 30 6) ===
+Receiver listening on UDP 6000 (simulated loss 30%)
+DATA bit=0 accepted -> delivered: "Message 0"
+ACK  0 sent
+DATA bit=1 accepted -> delivered: "Message 1"
+ACK  1 sent
+DATA bit=0 accepted -> delivered: "Message 2"
+ACK  0 sent
+DATA bit=1 accepted -> delivered: "Message 3"
+ACK  1 sent
+DATA bit=0 accepted -> delivered: "Message 4"
+ACK  0 sent
+DATA bit=1 LOST (simulated) - no ACK sent
+DATA bit=1 LOST (simulated) - no ACK sent
+DATA bit=1 LOST (simulated) - no ACK sent
+DATA bit=1 LOST (simulated) - no ACK sent
+DATA bit=1 accepted -> delivered: "Message 5"
+ACK  1 sent
+Receiver done. Frames delivered in order: 6

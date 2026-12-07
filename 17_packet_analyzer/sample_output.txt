@@ -1,0 +1,148 @@
+sample_capture.pcap: 6 packets
+==========================================================================
+Packet 1   (42 bytes on the wire)
+  [Ethernet II  - 14 bytes]
+    Destination MAC       ff:ff:ff:ff:ff:ff
+    Source MAC            aa:bb:cc:00:00:01
+    EtherType             0x0806 (ARP)
+  [ARP - 28 bytes]
+    Operation             1 (request)
+    Sender MAC / IP       aa:bb:cc:00:00:01 / 192.168.1.10
+    Target MAC / IP       00:00:00:00:00:00 / 192.168.1.20
+==========================================================================
+Packet 2   (58 bytes on the wire)
+  [Ethernet II  - 14 bytes]
+    Destination MAC       aa:bb:cc:00:00:02
+    Source MAC            aa:bb:cc:00:00:01
+    EtherType             0x0800 (IPv4)
+  [IPv4 - 20 bytes]
+    Version               4
+    Header length         20 bytes (IHL=5)
+    DSCP/ToS              0x00
+    Total length          44
+    Identification        0x0101 (257)
+    Flags                 0b010  (DF=1, MF=0)
+    Fragment offset       0
+    TTL                   64
+    Protocol              1 (ICMP)
+    Header checksum       0xb661
+    Source IP             192.168.1.10
+    Destination IP        192.168.1.20
+  [ICMP - 8 bytes]
+    Type                  8 (echo request)
+    Code                  0
+    Checksum              0xa27f
+  [Payload - 16 bytes]  abcdefghijklmnop
+==========================================================================
+Packet 3   (54 bytes on the wire)
+  [Ethernet II  - 14 bytes]
+    Destination MAC       aa:bb:cc:00:00:02
+    Source MAC            aa:bb:cc:00:00:01
+    EtherType             0x0800 (IPv4)
+  [IPv4 - 20 bytes]
+    Version               4
+    Header length         20 bytes (IHL=5)
+    DSCP/ToS              0x00
+    Total length          40
+    Identification        0x0102 (258)
+    Flags                 0b010  (DF=1, MF=0)
+    Fragment offset       0
+    TTL                   64
+    Protocol              6 (TCP)
+    Header checksum       0xb65f
+    Source IP             192.168.1.10
+    Destination IP        192.168.1.20
+  [TCP - 20 bytes]
+    Source port           50000
+    Destination port      5000
+    Sequence number       1000
+    Acknowledgment no.    0
+    Header length         20 bytes
+    Flags                 0x02  [SYN]
+    Window size           64240
+    Checksum              0x56c2
+    Urgent pointer        0
+==========================================================================
+Packet 4   (54 bytes on the wire)
+  [Ethernet II  - 14 bytes]
+    Destination MAC       aa:bb:cc:00:00:01
+    Source MAC            aa:bb:cc:00:00:02
+    EtherType             0x0800 (IPv4)
+  [IPv4 - 20 bytes]
+    Version               4
+    Header length         20 bytes (IHL=5)
+    DSCP/ToS              0x00
+    Total length          40
+    Identification        0x0201 (513)
+    Flags                 0b010  (DF=1, MF=0)
+    Fragment offset       0
+    TTL                   64
+    Protocol              6 (TCP)
+    Header checksum       0xb560
+    Source IP             192.168.1.20
+    Destination IP        192.168.1.10
+  [TCP - 20 bytes]
+    Source port           5000
+    Destination port      50000
+    Sequence number       7000
+    Acknowledgment no.    1001
+    Header length         20 bytes
+    Flags                 0x12  [ACK,SYN]
+    Window size           64240
+    Checksum              0x3b59
+    Urgent pointer        0
+==========================================================================
+Packet 5   (66 bytes on the wire)
+  [Ethernet II  - 14 bytes]
+    Destination MAC       aa:bb:cc:00:00:02
+    Source MAC            aa:bb:cc:00:00:01
+    EtherType             0x0800 (IPv4)
+  [IPv4 - 20 bytes]
+    Version               4
+    Header length         20 bytes (IHL=5)
+    DSCP/ToS              0x00
+    Total length          52
+    Identification        0x0103 (259)
+    Flags                 0b010  (DF=1, MF=0)
+    Fragment offset       0
+    TTL                   64
+    Protocol              6 (TCP)
+    Header checksum       0xb652
+    Source IP             192.168.1.10
+    Destination IP        192.168.1.20
+  [TCP - 20 bytes]
+    Source port           50000
+    Destination port      5000
+    Sequence number       1001
+    Acknowledgment no.    7001
+    Header length         20 bytes
+    Flags                 0x18  [ACK,PSH]
+    Window size           64240
+    Checksum              0xcc05
+    Urgent pointer        0
+  [Payload - 12 bytes]  Hello server
+==========================================================================
+Packet 6   (56 bytes on the wire)
+  [Ethernet II  - 14 bytes]
+    Destination MAC       aa:bb:cc:00:00:02
+    Source MAC            aa:bb:cc:00:00:01
+    EtherType             0x0800 (IPv4)
+  [IPv4 - 20 bytes]
+    Version               4
+    Header length         20 bytes (IHL=5)
+    DSCP/ToS              0x00
+    Total length          42
+    Identification        0x0104 (260)
+    Flags                 0b010  (DF=1, MF=0)
+    Fragment offset       0
+    TTL                   64
+    Protocol              17 (UDP)
+    Header checksum       0xb650
+    Source IP             192.168.1.10
+    Destination IP        192.168.1.20
+  [UDP - 8 bytes]
+    Source port           51000
+    Destination port      5000
+    Length                22 (8 header + 14 data)
+    Checksum              0x4412
+  [Payload - 14 bytes]  Hello over UDP

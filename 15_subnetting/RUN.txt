@@ -1,0 +1,25 @@
+EXPERIMENT 15 - subnetting   (C++, Java and Python versions)
+
+BUILD ONCE (run these from THIS experiment folder):
+  C++     Linux/Mac:
+            g++ -std=c++17 -pthread cpp/subnet_calculator.cpp -o cpp/subnet_calculator
+          Windows (MinGW-w64 / MSYS2 g++, same command + the Winsock library):
+            g++ -std=c++17 -pthread cpp\<name>.cpp -o cpp\<name>.exe -lws2_32       (or just run build_all.bat in the top folder)
+  Java    javac java/*.java                (Windows: javac java\*.java)
+  Python  nothing to build         (Windows: use  python  or  py  instead of  python3)
+
+RUN (all three languages do the same job and speak the same protocol - ANY sender/client works with ANY receiver/server):
+  Subnet info / equal split (FLSM) / VLSM - or run with no arguments for a menu
+      C++     ./cpp/subnet_calculator info 192.168.10.77/26   |  split 192.168.10.0/24 4  |  vlsm 192.168.1.0/24 100 50 25 2
+      Java    java -cp java SubnetCalculator info 192.168.10.77/26   |  split ...  |  vlsm ...
+      Python  python3 python/subnet_calculator.py info 192.168.10.77/26   |  split ...  |  vlsm ...
+
+NOTE: run every command from this experiment folder, so paths like files/... and the output folders (received/) resolve here.
+      Windows: C++ programs are cpp\<name>.exe,  Java: java -cp java <Class>,  Python: python python\<file>.py
+      Receiver / server first, then sender / client.  Two PCs: replace 127.0.0.1 by the other PC's IP (ipconfig) and allow the program in the firewall.
+
+----------------------------------------------------------------------------------------------------
+ORIGINAL NOTES (concepts, Wireshark filters, expected results). The commands written there use the Java names - the block above is the 3-language version.
+----------------------------------------------------------------------------------------------------
+Run: python subnet_calculator.py info 192.168.10.77/26 | split 192.168.10.0/24 4 | vlsm 192.168.1.0/24 100 50 25 2   (or no arguments for a menu)
+Python 3 only, no packages. See sample_output.txt. Packet Tracer part: packet_tracer_steps.txt

@@ -1,0 +1,42 @@
+EXPERIMENT 6 - go back n   (C++, Java and Python versions)
+
+BUILD ONCE (run these from THIS experiment folder):
+  C++     Linux/Mac:
+            g++ -std=c++17 -pthread cpp/gbn_console_simulation.cpp -o cpp/gbn_console_simulation
+            g++ -std=c++17 -pthread cpp/gbn_receiver.cpp -o cpp/gbn_receiver
+            g++ -std=c++17 -pthread cpp/gbn_sender.cpp -o cpp/gbn_sender
+          Windows (MinGW-w64 / MSYS2 g++, same command + the Winsock library):
+            g++ -std=c++17 -pthread cpp\<name>.cpp -o cpp\<name>.exe -lws2_32       (or just run build_all.bat in the top folder)
+  Java    javac java/*.java                (Windows: javac java\*.java)
+  Python  nothing to build         (Windows: use  python  or  py  instead of  python3)
+
+RUN (all three languages do the same job and speak the same protocol - ANY sender/client works with ANY receiver/server):
+  Receiver FIRST (port, loss %, frames)
+      C++     ./cpp/gbn_receiver 6100 20 10
+      Java    java -cp java GBNReceiver 6100 20 10
+      Python  python3 python/gbn_receiver.py 6100 20 10
+  Sender (receiver IP, port, frames, window size)
+      C++     ./cpp/gbn_sender 127.0.0.1 6100 10 4
+      Java    java -cp java GBNSender 127.0.0.1 6100 10 4
+      Python  python3 python/gbn_sender.py 127.0.0.1 6100 10 4
+  Console simulation, no network (type: 8 4 2 = frames, window, frame to lose)
+      C++     ./cpp/gbn_console_simulation
+      Java    java -cp java GoBackN_console_simulation
+      Python  python3 python/gbn_console_simulation.py
+
+NOTE: run every command from this experiment folder, so paths like files/... and the output folders (received/) resolve here.
+      Windows: C++ programs are cpp\<name>.exe,  Java: java -cp java <Class>,  Python: python python\<file>.py
+      Receiver / server first, then sender / client.  Two PCs: replace 127.0.0.1 by the other PC's IP (ipconfig) and allow the program in the firewall.
+
+----------------------------------------------------------------------------------------------------
+ORIGINAL NOTES (concepts, Wireshark filters, expected results). The commands written there use the Java names - the block above is the 3-language version.
+----------------------------------------------------------------------------------------------------
+EXPERIMENT 6 - Go-Back-N, peer-to-peer over UDP, with Wireshark
+  javac *.java
+  Receiver (first): java GBNReceiver 6100 25 10             (port, loss %, frames)
+  Sender:           java GBNSender <receiver-IP> 6100 10 4  (frames=10, window=4)
+  Also included: GoBackN_console_simulation.java (your class program, one machine):  javac GoBackN_console_simulation.java ; java GoBackN_console_simulation  -> inputs 8, 4, 2
+Concept: sender may have N frames outstanding. Receiver accepts ONLY the next expected frame, discards later ones, and sends a cumulative ACK
+  (= next frame it wants). Timeout at the sender -> go back and resend EVERY frame from base. Cost: good frames are resent too.
+Wireshark: udp.port == 6100. Look for: burst of 4 DATA datagrams, ACKs repeating the same number (a gap), 1 s pause, then the burst starting again from the lost frame.
+Output: sample_output.txt (frame 2 lost -> frames 3, 4 discarded -> 2-5 resent).

@@ -1,0 +1,35 @@
+Server: java CalcServer 5100     Client: java CalcClient  (keystrokes: 1 ADD 12 5 | 1 DIV 7 0 | 1 POW 2 10 | 2 SIN 30 | 2 COS 60 | 2 TAN 45 | 2 TAN 90 | 2 ASIN 0.5 | 0)
+
+== client screen ==
+Connected to 127.0.0.1:5100
+
+1) Arithmetic  2) Trigonometry  0) Exit : Operation (ADD SUB MUL DIV MOD POW): First number : Second number: Server replied: 17
+
+1) Arithmetic  2) Trigonometry  0) Exit : Operation (ADD SUB MUL DIV MOD POW): First number : Second number: Server replied: ERROR: division by zero
+
+1) Arithmetic  2) Trigonometry  0) Exit : Operation (ADD SUB MUL DIV MOD POW): First number : Second number: Server replied: 1024
+
+1) Arithmetic  2) Trigonometry  0) Exit : Function (SIN COS TAN ASIN ACOS ATAN): Value (degrees for SIN/COS/TAN): Server replied: 0.5
+
+1) Arithmetic  2) Trigonometry  0) Exit : Function (SIN COS TAN ASIN ACOS ATAN): Value (degrees for SIN/COS/TAN): Server replied: 0.5
+
+1) Arithmetic  2) Trigonometry  0) Exit : Function (SIN COS TAN ASIN ACOS ATAN): Value (degrees for SIN/COS/TAN): Server replied: 1
+
+1) Arithmetic  2) Trigonometry  0) Exit : Function (SIN COS TAN ASIN ACOS ATAN): Value (degrees for SIN/COS/TAN): Server replied: ERROR: tan undefined
+
+1) Arithmetic  2) Trigonometry  0) Exit : Function (SIN COS TAN ASIN ACOS ATAN): Value (degrees for SIN/COS/TAN): Server replied: 30
+
+1) Arithmetic  2) Trigonometry  0) Exit : Disconnected.
+
+== server log ==
+Calculator server listening on TCP 5100
+Client connected: /127.0.0.1
+Request: ADD 12 5  ->  17
+Request: DIV 7 0  ->  ERROR: division by zero
+Request: POW 2 10  ->  1024
+Request: SIN 30  ->  0.5
+Request: COS 60  ->  0.5
+Request: TAN 45  ->  1
+Request: TAN 90  ->  ERROR: tan undefined
+Request: ASIN 0.5  ->  30
+Client disconnected.

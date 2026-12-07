@@ -1,0 +1,37 @@
+EXPERIMENT 12 - tcp audio video   (C++, Java and Python versions)
+
+BUILD ONCE (run these from THIS experiment folder):
+  C++     Linux/Mac:
+            g++ -std=c++17 -pthread cpp/file_client.cpp -o cpp/file_client
+            g++ -std=c++17 -pthread cpp/file_server.cpp -o cpp/file_server
+          Windows (MinGW-w64 / MSYS2 g++, same command + the Winsock library):
+            g++ -std=c++17 -pthread cpp\<name>.cpp -o cpp\<name>.exe -lws2_32       (or just run build_all.bat in the top folder)
+  Java    javac java/*.java                (Windows: javac java\*.java)
+  Python  nothing to build         (Windows: use  python  or  py  instead of  python3)
+
+RUN (all three languages do the same job and speak the same protocol - ANY sender/client works with ANY receiver/server):
+  SERVER first (port) - saves into received/
+      C++     ./cpp/file_server 5200
+      Java    java -cp java FileServer 5200
+      Python  python3 python/file_server.py 5200
+  CLIENT (file, server IP, port) - audio: files/sample.wav or files/sample.mp3, video: files/sample.mp4
+      C++     ./cpp/file_client files/sample.wav 127.0.0.1 5200
+      Java    java -cp java FileClient files/sample.wav 127.0.0.1 5200
+      Python  python3 python/file_client.py files/sample.mp4 127.0.0.1 5200
+
+NOTE: run every command from this experiment folder, so paths like files/... and the output folders (received/) resolve here.
+      Windows: C++ programs are cpp\<name>.exe,  Java: java -cp java <Class>,  Python: python python\<file>.py
+      Receiver / server first, then sender / client.  Two PCs: replace 127.0.0.1 by the other PC's IP (ipconfig) and allow the program in the firewall.
+
+----------------------------------------------------------------------------------------------------
+ORIGINAL NOTES (concepts, Wireshark filters, expected results). The commands written there use the Java names - the block above is the 3-language version.
+----------------------------------------------------------------------------------------------------
+EXPERIMENT 12 - TCP file transfer: (a) audio file, (b) video file
+  javac *.java
+  Receiver:  java FileServer 5200                                  (saves into ./received/received_<name>)
+  Sender:    java FileClient files/sample.wav <server-IP> 5200      (a) audio  (also files/sample.mp3)
+             java FileClient files/sample.mp4 <server-IP> 5200      (b) video
+  files/ holds small REAL media: sample.wav (2 s tone, 16 KB), sample.mp3 (3 s, 9 KB), sample.mp4 (2 s, 14 KB) - play them after transfer to prove it worked.
+  Protocol: file name (UTF), file size (long), then raw bytes in 4096-byte chunks; the server confirms with "OK <bytes>".
+  Wireshark: tcp.port == 5200. Screenshots: handshake, many 1448/2896-byte data segments (loopback uses a large MTU), FIN. tcp.len > 0 shows only data segments.
+  Statistics > Conversations > TCP shows bytes transferred = file size + a few header bytes. Tested: all three files received byte-identical (cmp). sample_output.txt

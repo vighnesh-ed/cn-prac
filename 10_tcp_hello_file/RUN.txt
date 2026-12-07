@@ -1,0 +1,38 @@
+EXPERIMENT 10 - tcp hello file   (C++, Java and Python versions)
+
+BUILD ONCE (run these from THIS experiment folder):
+  C++     Linux/Mac:
+            g++ -std=c++17 -pthread cpp/tcp_client.cpp -o cpp/tcp_client
+            g++ -std=c++17 -pthread cpp/tcp_server.cpp -o cpp/tcp_server
+          Windows (MinGW-w64 / MSYS2 g++, same command + the Winsock library):
+            g++ -std=c++17 -pthread cpp\<name>.cpp -o cpp\<name>.exe -lws2_32       (or just run build_all.bat in the top folder)
+  Java    javac java/*.java                (Windows: javac java\*.java)
+  Python  nothing to build         (Windows: use  python  or  py  instead of  python3)
+
+RUN (all three languages do the same job and speak the same protocol - ANY sender/client works with ANY receiver/server):
+  SERVER first (port 5000)
+      C++     ./cpp/tcp_server
+      Java    java -cp java TCPServer
+      Python  python3 python/tcp_server.py
+  CLIENT - menu 1 hello, 2 file, 3 arithmetic, 4 trigonometry, 5 exit.  For two PCs give the server IP (Java: edit SERVER_IP in TCPClient.java and recompile)
+      C++     ./cpp/tcp_client <server-IP>
+      Java    java -cp java TCPClient
+      Python  python3 python/tcp_client.py <server-IP>
+
+NOTE: run every command from this experiment folder, so paths like files/... and the output folders (received/) resolve here.
+      Windows: C++ programs are cpp\<name>.exe,  Java: java -cp java <Class>,  Python: python python\<file>.py
+      Receiver / server first, then sender / client.  Two PCs: replace 127.0.0.1 by the other PC's IP (ipconfig) and allow the program in the firewall.
+
+----------------------------------------------------------------------------------------------------
+ORIGINAL NOTES (concepts, Wireshark filters, expected results). The commands written there use the Java names - the block above is the 3-language version.
+----------------------------------------------------------------------------------------------------
+EXPERIMENT 10 - TCP Berkeley sockets: (a) say hello to each other, (b) file transfer   (Java; wired or wireless)
+  javac TCPServer.java TCPClient.java
+  Terminal 1: java TCPServer
+  Terminal 2: java TCPClient      menu: 1 hello, 2 file transfer, 3 arithmetic, 4 trigonometry, 5 exit
+  (a) choose 1 -> client and server exchange hello messages.   (b) choose 2 -> type a file path, e.g. sample_to_send.txt. Saved by the server as received_<name>.
+  Two laptops on the same Wi-Fi/LAN: edit SERVER_IP in TCPClient.java to the server's IP (ipconfig), recompile, allow Java through the firewall.
+  Wireshark: tcp.port == 5000  (Npcap Loopback Adapter for one PC, Wi-Fi/Ethernet for two). Follow TCP Stream shows the hello text / file content.
+  Screenshots: handshake (SYN, SYN-ACK, ACK), the data packets (PSH,ACK), FIN/ACK close. Fiddler is not needed for raw TCP (it shows HTTP).
+  See sample_session.txt. TCPClient here includes the fix for a wrong file path (the protocol stays in step).
+  Experiment 11 (calculators) has its own cleaner program: ../11_tcp_calculators

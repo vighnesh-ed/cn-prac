@@ -1,0 +1,84 @@
+=== SENDER (java SRSender 127.0.0.1 6200 10 4) ===
+SEND frame 0 (sent)
+SEND frame 1 (sent)
+SEND frame 2 (sent)
+SEND frame 3 (sent)
+ACK 0 received
+   window base = 1
+SEND frame 4 (sent)
+ACK 1 received
+   window base = 2
+SEND frame 5 (sent)
+ACK 2 received
+   window base = 3
+SEND frame 6 (sent)
+ACK 6 received
+   window base = 3
+TIMEOUT frame 3 -> resend ONLY frame 3
+SEND frame 3 (resent)
+TIMEOUT frame 4 -> resend ONLY frame 4
+SEND frame 4 (resent)
+TIMEOUT frame 5 -> resend ONLY frame 5
+SEND frame 5 (resent)
+ACK 3 received
+   window base = 4
+SEND frame 7 (sent)
+ACK 7 received
+   window base = 4
+TIMEOUT frame 4 -> resend ONLY frame 4
+SEND frame 4 (resent)
+TIMEOUT frame 5 -> resend ONLY frame 5
+SEND frame 5 (resent)
+ACK 5 received
+   window base = 4
+TIMEOUT frame 4 -> resend ONLY frame 4
+SEND frame 4 (resent)
+ACK 4 received
+   window base = 8
+SEND frame 8 (sent)
+SEND frame 9 (sent)
+ACK 8 received
+   window base = 9
+ACK 9 received
+   window base = 10
+All 10 frames acknowledged.
+
+=== RECEIVER (java SRReceiver 6200 25 10 4) ===
+SR receiver on UDP 6200, simulated loss 25%
+Frame 0 received
+   ACK 0 sent
+   >> delivered to application: "Message 0"
+Frame 1 received
+   ACK 1 sent
+   >> delivered to application: "Message 1"
+Frame 2 received
+   ACK 2 sent
+   >> delivered to application: "Message 2"
+Frame 3 LOST (simulated)
+Frame 4 LOST (simulated)
+Frame 5 LOST (simulated)
+Frame 6 received (buffered, out of order)
+   ACK 6 sent
+Frame 3 received
+   ACK 3 sent
+   >> delivered to application: "Message 3"
+Frame 4 LOST (simulated)
+Frame 5 LOST (simulated)
+Frame 7 received (buffered, out of order)
+   ACK 7 sent
+Frame 4 LOST (simulated)
+Frame 5 received (buffered, out of order)
+   ACK 5 sent
+Frame 4 received
+   ACK 4 sent
+   >> delivered to application: "Message 4"
+   >> delivered to application: "Message 5"
+   >> delivered to application: "Message 6"
+   >> delivered to application: "Message 7"
+Frame 8 received
+   ACK 8 sent
+   >> delivered to application: "Message 8"
+Frame 9 received
+   ACK 9 sent
+   >> delivered to application: "Message 9"
+Receiver done. Delivered 10 frames in order.

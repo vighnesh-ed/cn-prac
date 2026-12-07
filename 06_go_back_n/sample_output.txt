@@ -1,0 +1,62 @@
+=== SENDER (java GBNSender 127.0.0.1 6100 10 4) ===
+SEND frame 0   window [0..3]
+SEND frame 1   window [0..3]
+SEND frame 2   window [0..3]
+SEND frame 3   window [0..3]
+ACK 1 received -> base = 1
+SEND frame 4   window [1..4]
+ACK 2 received -> base = 2
+SEND frame 5   window [2..5]
+ACK 2 received -> base = 2
+ACK 2 received -> base = 2
+TIMEOUT -> go back, resend from frame 2
+SEND frame 2   window [2..5]
+SEND frame 3   window [2..5]
+SEND frame 4   window [2..5]
+SEND frame 5   window [2..5]
+ACK 3 received -> base = 3
+SEND frame 6   window [3..6]
+ACK 4 received -> base = 4
+SEND frame 7   window [4..7]
+ACK 5 received -> base = 5
+SEND frame 8   window [5..8]
+ACK 6 received -> base = 6
+SEND frame 9   window [6..9]
+ACK 7 received -> base = 7
+ACK 8 received -> base = 8
+ACK 9 received -> base = 9
+TIMEOUT -> go back, resend from frame 9
+SEND frame 9   window [9..12]
+ACK 10 received -> base = 10
+All 10 frames acknowledged.
+
+=== RECEIVER (java GBNReceiver 6100 25 10) ===
+GBN receiver on UDP 6100, simulated loss 25%
+Frame 0 in order -> delivered
+   ACK 1 sent
+Frame 1 in order -> delivered
+   ACK 2 sent
+Frame 2 LOST (simulated)
+Frame 3 OUT OF ORDER (expected 2) -> discarded
+   ACK 2 sent
+Frame 4 OUT OF ORDER (expected 2) -> discarded
+   ACK 2 sent
+Frame 5 LOST (simulated)
+Frame 2 in order -> delivered
+   ACK 3 sent
+Frame 3 in order -> delivered
+   ACK 4 sent
+Frame 4 in order -> delivered
+   ACK 5 sent
+Frame 5 in order -> delivered
+   ACK 6 sent
+Frame 6 in order -> delivered
+   ACK 7 sent
+Frame 7 in order -> delivered
+   ACK 8 sent
+Frame 8 in order -> delivered
+   ACK 9 sent
+Frame 9 LOST (simulated)
+Frame 9 in order -> delivered
+   ACK 10 sent
+Receiver done. Delivered 10 frames in order.

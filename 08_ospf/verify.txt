@@ -1,0 +1,5 @@
+On Router1:   show ip ospf neighbor   -> Router0 and Router2, state FULL
+              show ip route           -> C (connected) and O (OSPF, [110/65]) entries
+              show ip protocols
+On PC0 (Desktop > Command Prompt):  ping 192.168.2.3   ping 192.168.3.2   (first ping may time out - ARP)
+If serial link is down: clock rate missing on the DCE end, or no shutdown missing. Wait ~40 s / Fast Forward Time.

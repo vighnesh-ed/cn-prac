@@ -1,0 +1,38 @@
+EXPERIMENT 5 - one bit arq   (C++, Java and Python versions)
+
+BUILD ONCE (run these from THIS experiment folder):
+  C++     Linux/Mac:
+            g++ -std=c++17 -pthread cpp/one_bit_receiver.cpp -o cpp/one_bit_receiver
+            g++ -std=c++17 -pthread cpp/one_bit_sender.cpp -o cpp/one_bit_sender
+          Windows (MinGW-w64 / MSYS2 g++, same command + the Winsock library):
+            g++ -std=c++17 -pthread cpp\<name>.cpp -o cpp\<name>.exe -lws2_32       (or just run build_all.bat in the top folder)
+  Java    javac java/*.java                (Windows: javac java\*.java)
+  Python  nothing to build         (Windows: use  python  or  py  instead of  python3)
+
+RUN (all three languages do the same job and speak the same protocol - ANY sender/client works with ANY receiver/server):
+  Receiver FIRST (port, loss %, frames)
+      C++     ./cpp/one_bit_receiver 6000 30 6
+      Java    java -cp java OneBitReceiver 6000 30 6
+      Python  python3 python/one_bit_receiver.py 6000 30 6
+  Sender (receiver IP, port, frames)
+      C++     ./cpp/one_bit_sender 127.0.0.1 6000 6
+      Java    java -cp java OneBitSender 127.0.0.1 6000 6
+      Python  python3 python/one_bit_sender.py 127.0.0.1 6000 6
+
+NOTE: run every command from this experiment folder, so paths like files/... and the output folders (received/) resolve here.
+      Windows: C++ programs are cpp\<name>.exe,  Java: java -cp java <Class>,  Python: python python\<file>.py
+      Receiver / server first, then sender / client.  Two PCs: replace 127.0.0.1 by the other PC's IP (ipconfig) and allow the program in the firewall.
+
+----------------------------------------------------------------------------------------------------
+ORIGINAL NOTES (concepts, Wireshark filters, expected results). The commands written there use the Java names - the block above is the 3-language version.
+----------------------------------------------------------------------------------------------------
+EXPERIMENT 5 - One-bit sliding window (Stop-and-Wait ARQ), peer-to-peer over UDP, with Wireshark
+  javac *.java
+  Receiver (first): java OneBitReceiver 6000 30 6           (port, loss %, frames)
+  Sender:           java OneBitSender <receiver-IP> 6000 6  (127.0.0.1 on one PC)
+  Loss is simulated inside the receiver (fixed seed, so the same frames are "lost" on every run - good for repeatable screenshots).
+  Use loss 0 for a clean run:  java OneBitReceiver 6000 0 6
+Concept: window size 1; the sequence number is ONE bit (0,1,0,1...). Sender sends frame, starts a 1 s timer, waits for ACK with the same bit.
+  Timeout -> resend. Receiver flips the expected bit after each good frame; a frame with the wrong bit is a duplicate -> discard but ACK again.
+Wireshark: display filter  udp.port == 6000    Screenshots: DATA datagram (payload "DATA|0|Message 0"), the ACK ("ACK|0"),
+  and a retransmission (same payload twice with ~1 s gap = timeout). Statistics > Conversations shows the datagram counts. Output: sample_output.txt

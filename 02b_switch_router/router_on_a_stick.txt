@@ -1,0 +1,14 @@
+! Inter-VLAN routing: router sub-interfaces (PCs use .1 of their VLAN as default gateway)
+interface gigabitEthernet0/0
+ no shutdown
+ exit
+interface gigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+ exit
+interface gigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+ exit
+! static route example: destination net, mask, next hop
+ip route 192.168.2.0 255.255.255.0 10.0.0.2

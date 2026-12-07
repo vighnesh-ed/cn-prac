@@ -1,0 +1,17 @@
+! Router basic configuration (Cisco IOS / Packet Tracer). Paste after "enable" + "configure terminal".
+no ip domain-lookup
+hostname R1
+enable secret cisco123
+line console 0
+ password cons123
+ login
+ exit
+banner motd #Authorised access only#
+interface fastEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+ exit
+end
+show ip interface brief
+show running-config
+copy running-config startup-config

@@ -1,0 +1,56 @@
+===== CLIENT =====
+===== TCP CLIENT =====
+Connected to server.
+===== TCP PRACTICAL MENU =====
+1. Say Hello
+2. File Transfer
+3. Arithmetic Calculator
+4. Trigonometry Calculator
+5. Exit
+Enter your choice: Enter message: Server: Hello Client! Message received by Server.
+===== TCP PRACTICAL MENU =====
+1. Say Hello
+2. File Transfer
+3. Arithmetic Calculator
+4. Trigonometry Calculator
+5. Exit
+Enter your choice: Enter first number: Enter second number: Enter operator (+, -, *, /): Server: Result = 3.0
+===== TCP PRACTICAL MENU =====
+1. Say Hello
+2. File Transfer
+3. Arithmetic Calculator
+4. Trigonometry Calculator
+5. Exit
+Enter your choice: Enter function (sin/cos/tan): Enter angle in degrees: Server: sin(30.0 degrees) = 0.49999999999999994
+===== TCP PRACTICAL MENU =====
+1. Say Hello
+2. File Transfer
+3. Arithmetic Calculator
+4. Trigonometry Calculator
+5. Exit
+Enter your choice: Enter function (sin/cos/tan): Enter angle in degrees: Server: cos(60.0 degrees) = 0.5000000000000001
+===== TCP PRACTICAL MENU =====
+1. Say Hello
+2. File Transfer
+3. Arithmetic Calculator
+4. Trigonometry Calculator
+5. Exit
+Enter your choice: Enter file path: File sent successfully.
+Server: File received successfully by Server.
+===== TCP PRACTICAL MENU =====
+1. Say Hello
+2. File Transfer
+3. Arithmetic Calculator
+4. Trigonometry Calculator
+5. Exit
+Enter your choice: Connection closed.
+
+===== SERVER =====
+===== TCP SERVER =====
+Server started.
+Waiting for client on port 5000...
+Client connected: /127.0.0.1
+Client says: Hi server
+File received: received_sample_to_send.txt
+File size: 37 bytes
+Client requested exit.

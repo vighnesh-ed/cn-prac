@@ -1,0 +1,11 @@
+PART A - capture + analyse (Wireshark)
+  Interface: Wi-Fi (or Ethernet); Npcap Loopback Adapter for 127.0.0.1 traffic.
+  ICMP : ping 8.8.8.8            filter: icmp                 -> Ethernet II, IPv4 (TTL, Protocol=1), ICMP echo
+  UDP  : nslookup example.com    filter: udp.port == 53       -> UDP header (ports, length)
+  TCP  : open a website          filter: tcp.port == 443      -> SYN, SYN-ACK, ACK, flags, seq/ack
+  More filters: eth   ip   ip.addr == x.x.x.x   tcp.flags.syn == 1   frame contains "Hello"
+PART B - custom packets
+  Packet Sender: Protocol UDP, 127.0.0.1, port 5005, ASCII "Hello from CN Lab" -> Send.  Wireshark (loopback): udp.port == 5005
+  Same with TCP -> SYN then RST,ACK if nothing listens on 5005.
+  Own code: run udp_rx.py first, then udp_tx.py  (tcp_server.py then tcp_client.py for TCP, port 5006).
+Header cheat: Ethernet 14B (EtherType 0x0800=IPv4) | IPv4 20B (protocol 1/6/17) | TCP 20B | UDP 8B

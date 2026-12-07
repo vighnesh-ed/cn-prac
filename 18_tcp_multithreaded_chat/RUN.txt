@@ -1,0 +1,37 @@
+EXPERIMENT 18 - tcp multithreaded chat   (C++, Java and Python versions)
+
+BUILD ONCE (run these from THIS experiment folder):
+  C++     Linux/Mac:
+            g++ -std=c++17 -pthread cpp/chat_client.cpp -o cpp/chat_client
+            g++ -std=c++17 -pthread cpp/chat_server.cpp -o cpp/chat_server
+          Windows (MinGW-w64 / MSYS2 g++, same command + the Winsock library):
+            g++ -std=c++17 -pthread cpp\<name>.cpp -o cpp\<name>.exe -lws2_32       (or just run build_all.bat in the top folder)
+  Java    javac java/*.java                (Windows: javac java\*.java)
+  Python  nothing to build         (Windows: use  python  or  py  instead of  python3)
+
+RUN (all three languages do the same job and speak the same protocol - ANY sender/client works with ANY receiver/server):
+  SERVER first (port).  One thread per client
+      C++     ./cpp/chat_server 5300
+      Java    java -cp java ChatServer 5300
+      Python  python3 python/chat_server.py 5300
+  CLIENT in as many terminals as you like (server IP, port): type a name, then messages; /quit leaves
+      C++     ./cpp/chat_client 127.0.0.1 5300
+      Java    java -cp java ChatClient 127.0.0.1 5300
+      Python  python3 python/chat_client.py 127.0.0.1 5300
+
+NOTE: run every command from this experiment folder, so paths like files/... and the output folders (received/) resolve here.
+      Windows: C++ programs are cpp\<name>.exe,  Java: java -cp java <Class>,  Python: python python\<file>.py
+      Receiver / server first, then sender / client.  Two PCs: replace 127.0.0.1 by the other PC's IP (ipconfig) and allow the program in the firewall.
+
+----------------------------------------------------------------------------------------------------
+ORIGINAL NOTES (concepts, Wireshark filters, expected results). The commands written there use the Java names - the block above is the 3-language version.
+----------------------------------------------------------------------------------------------------
+EXPERIMENT 18 - TCP multithreaded chat (Java)
+  javac *.java
+  Terminal 1: java ChatServer 5300
+  Terminal 2: java ChatClient 127.0.0.1 5300      -> type a name, then messages        Terminal 3: java ChatClient 127.0.0.1 5300 -> another name
+  Two laptops: clients use the server's IP. Type /quit to leave.
+  Design: server main thread only accept()s; each client gets its own thread (so one blocked client does not stop the others); a ConcurrentHashMap holds name -> output stream
+  and broadcast() writes every message to everyone else. The client has two threads: main = keyboard -> socket, second = socket -> screen (so incoming messages appear while you type).
+  Wireshark: tcp.port == 5300 -> one TCP connection per client; Follow TCP Stream shows that client's conversation.  Statistics > Conversations shows all connections.
+  Tested with two scripted clients (Alice, Bob): sample_output.txt
